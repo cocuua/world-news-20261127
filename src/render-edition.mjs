@@ -124,12 +124,12 @@ export function buildFrontPageHtml(data, artMap) {
     white-space: nowrap;
   }
 
-  /* 3x4 = 12 spacious illustrated cards with subtle lead-row emphasis */
+  /* Pure 3x4 = 12 spacious illustrated cards, zero microscopic text */
   .grid {
     flex: 1;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: 1.07fr 1fr 1fr 1fr;
+    grid-template-rows: repeat(4, 1fr);
     gap: 9px 10px;
     min-height: 0;
   }
@@ -147,13 +147,10 @@ export function buildFrontPageHtml(data, artMap) {
   }
   .art {
     position: relative;
-    height: 127px;
+    height: 129px;
     overflow: hidden;
     border-bottom: 3px solid var(--accent);
     background: #132238;
-  }
-  .panel:nth-child(-n+3) .art {
-    height: 138px;
   }
   .art img {
     width: 100%;
@@ -220,18 +217,15 @@ export function buildFrontPageHtml(data, artMap) {
     align-items: center;
     border-top: 2px solid #132238;
     padding-top: 4px;
-    font-size: 10.8px;
+    font-size: 11px;
     font-weight: 800;
-    letter-spacing: 0.8px;
+    letter-spacing: 0.9px;
     color: #26364A;
     text-transform: uppercase;
   }
   .footer-strip strong {
     color: #C93B2B;
   }
-  .dots { display: flex; gap: 9px; align-items: center; }
-  .dot-tag { display: inline-flex; align-items: center; gap: 4px; }
-  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 </style>
 </head>
 <body>
@@ -252,16 +246,8 @@ export function buildFrontPageHtml(data, artMap) {
     </section>
 
     <footer class="footer-strip">
-      <span><strong>FRIDAY, 27 NOVEMBER 2026</strong> · VERIFIED GLOBAL EDITION</span>
-      <span class="dots">
-        <span class="dot-tag"><i class="dot" style="background:#C93B2B"></i>MIDEAST</span>
-        <span class="dot-tag"><i class="dot" style="background:#B84724"></i>EUROPE</span>
-        <span class="dot-tag"><i class="dot" style="background:#1E5B70"></i>AMERICAS</span>
-        <span class="dot-tag"><i class="dot" style="background:#5A3D7A"></i>ASIA</span>
-        <span class="dot-tag"><i class="dot" style="background:#A63C2B"></i>AFRICA</span>
-        <span class="dot-tag"><i class="dot" style="background:#237356"></i>HEALTH</span>
-        <span class="dot-tag"><i class="dot" style="background:#2B6678"></i>SPACE</span>
-      </span>
+      <span><strong>FRIDAY, 27 NOVEMBER 2026</strong> · WORLD NEWS IN ONE ILLUSTRATED FRAME</span>
+      <span>MIDDLE EAST · EUROPE · UKRAINE · AMERICAS · AFRICA · ASIA · GLOBAL SCIENCE</span>
     </footer>
   </main>
 </body>
@@ -343,6 +329,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     gulf: path.join(REPO, 'assets', 'gulf.jpg'),
     europe: path.join(REPO, 'assets', 'europe.jpg'),
     tech: path.join(REPO, 'assets', 'tech.jpg'),
+    ukraine: path.join(REPO, 'assets', 'ukraine.jpg'),
+    cyber: path.join(REPO, 'assets', 'cyber.jpg'),
+    sap: path.join(REPO, 'assets', 'sap.jpg'),
   };
   const result = renderEdition(artPaths, path.join(REPO, 'entry.png'), scratchDir);
   console.log('FINAL:', result);
