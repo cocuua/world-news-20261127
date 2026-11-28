@@ -1,8 +1,8 @@
 /**
- * World News Visual Edition v3 renderer (1024x1024).
- * Master 12-scene illustrated editorial broadsheet + 12-story global briefing wire
- * covering 24 verified events from Friday, 27 November 2026 across all 7 global regions
- * with zero story duplication and high legibility even at 300px thumbnail width.
+ * World News Visual Edition v4 renderer (1024x1024).
+ * Pure high-legibility 12-panel illustrated global edition covering Friday, 27 November 2026
+ * across all 7 global regions and 12 beats with zero fine-print clutter so every picture,
+ * date, headline and key metric reads cleanly even at 300px thumbnail width.
  */
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -32,8 +32,8 @@ function escapeHtml(str) {
 export function buildFrontPageHtml(data, artMap) {
   const panelsHtml = data.panels
     .map(
-      (p) => `
-      <article class="panel" style="--accent: ${p.accent}">
+      (p, idx) => `
+      <article class="panel ${idx === 0 ? 'lead' : ''}" style="--accent: ${p.accent}">
         <div class="art">
           <img src="${artMap[p.id]}" alt="${escapeHtml(p.title)}" style="object-position: ${p.objPos}" />
           <span class="p-region">${escapeHtml(p.region)}</span>
@@ -44,16 +44,6 @@ export function buildFrontPageHtml(data, artMap) {
           <p>${escapeHtml(p.summary)}</p>
         </div>
       </article>`,
-    )
-    .join('\n');
-
-  const wireHtml = data.wire
-    .map(
-      (w) => `
-      <div class="wire-item">
-        <span class="w-cat">${escapeHtml(w.cat)}</span>
-        <span class="w-txt">${escapeHtml(w.text)}</span>
-      </div>`,
     )
     .join('\n');
 
@@ -75,33 +65,34 @@ export function buildFrontPageHtml(data, artMap) {
   .page {
     width: 1024px;
     height: 1024px;
-    padding: 11px 13px 9px;
+    padding: 12px 14px 10px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 9px;
     background: linear-gradient(180deg, #FBF6EC 0%, #EFE4D1 100%);
     border: 4px solid #132238;
   }
   .masthead {
     background: #132238;
     color: #FFFFFF;
-    padding: 7px 14px 7px;
-    border-bottom: 4px solid #C93B2B;
+    padding: 9px 15px 8px;
+    border-bottom: 5px solid #C93B2B;
     display: flex;
     align-items: center;
     justify-content: space-between;
   }
   .m-left { display: flex; flex-direction: column; gap: 1px; }
   .kicker {
-    font-size: 11px;
+    font-size: 11.5px;
     font-weight: 800;
-    letter-spacing: 1.8px;
+    letter-spacing: 1.9px;
     color: #F0B64D;
     text-transform: uppercase;
+    white-space: nowrap;
   }
   .date-main {
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 36px;
+    font-size: 37px;
     font-weight: 900;
     letter-spacing: 0.4px;
     line-height: 1.02;
@@ -112,46 +103,51 @@ export function buildFrontPageHtml(data, artMap) {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 3px;
+    gap: 4px;
     flex-shrink: 0;
   }
   .m-badge {
     background: #C93B2B;
     color: #FFFFFF;
-    font-size: 12.5px;
+    font-size: 13px;
     font-weight: 900;
     letter-spacing: 1.4px;
-    padding: 4px 10px;
+    padding: 4px 11px;
     border-radius: 2px;
     white-space: nowrap;
   }
   .m-sub {
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 800;
-    letter-spacing: 0.7px;
+    letter-spacing: 0.6px;
     color: #E2D3B8;
     white-space: nowrap;
   }
 
-  /* 3x4 = 12 illustrated story cards */
+  /* Pure 3x4 = 12 spacious illustrated cards, zero microscopic text */
   .grid {
+    flex: 1;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     grid-template-rows: repeat(4, 1fr);
-    gap: 8px 9px;
-    height: 752px;
+    gap: 9px 10px;
+    min-height: 0;
   }
   .panel {
     background: #FFFDF8;
     border: 2px solid #132238;
-    box-shadow: 2px 2px 0 rgba(19, 34, 56, 0.85);
+    box-shadow: 2.5px 2.5px 0 rgba(19, 34, 56, 0.88);
     display: flex;
     flex-direction: column;
     overflow: hidden;
   }
+  .panel.lead {
+    border-color: #C93B2B;
+    box-shadow: 2.5px 2.5px 0 #C93B2B;
+  }
   .art {
     position: relative;
-    height: 108px;
+    height: 129px;
     overflow: hidden;
     border-bottom: 3px solid var(--accent);
     background: #132238;
@@ -164,108 +160,71 @@ export function buildFrontPageHtml(data, artMap) {
   }
   .p-region {
     position: absolute;
-    left: 5px;
-    top: 5px;
+    left: 6px;
+    top: 6px;
     background: rgba(19, 34, 56, 0.94);
     color: #F8F2E7;
-    font-size: 9.8px;
+    font-size: 10.5px;
     font-weight: 800;
     letter-spacing: 0.7px;
-    padding: 2px 6px;
-    border-left: 3px solid var(--accent);
+    padding: 2.5px 7px;
+    border-left: 3.5px solid var(--accent);
     text-transform: uppercase;
   }
   .p-metric {
     position: absolute;
-    right: 5px;
-    bottom: 5px;
+    right: 6px;
+    bottom: 6px;
     background: var(--accent);
     color: #FFFFFF;
-    font-size: 10.5px;
+    font-size: 12px;
     font-weight: 900;
-    letter-spacing: 0.3px;
-    padding: 2px 6px;
-    box-shadow: 1.5px 1.5px 0 rgba(19, 34, 56, 0.9);
+    letter-spacing: 0.4px;
+    padding: 2.5px 8px;
+    box-shadow: 2px 2px 0 rgba(19, 34, 56, 0.9);
   }
   .p-body {
-    padding: 5px 8px 5px;
+    padding: 6px 9px 7px;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 2px;
+    gap: 3px;
     flex: 1;
   }
   .p-body h2 {
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 15.2px;
+    font-size: 18px;
     font-weight: 900;
-    line-height: 1.08;
-    color: #0D1B2E;
+    line-height: 1.06;
+    letter-spacing: -0.2px;
+    color: #0B1726;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
+  .panel.lead .p-body h2 {
+    color: #A62317;
+  }
   .p-body p {
-    font-size: 11.4px;
+    font-size: 13.2px;
     font-weight: 600;
-    line-height: 1.2;
-    color: #243347;
+    line-height: 1.22;
+    color: #1C2B3D;
   }
-
-  /* Bottom Global Wire: 12 additional verified stories across 3 crisp columns */
-  .wire-wrap {
-    flex: 1;
-    background: #FCF7EC;
-    border: 2px solid #132238;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-  }
-  .wire-bar {
-    background: #132238;
-    color: #F0B64D;
-    font-size: 10.5px;
-    font-weight: 900;
-    letter-spacing: 1.4px;
-    padding: 3px 10px;
+  .footer-strip {
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    border-top: 2px solid #132238;
+    padding-top: 4px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.9px;
+    color: #26364A;
     text-transform: uppercase;
   }
-  .wire-grid {
-    flex: 1;
-    padding: 5px 8px;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(4, 1fr);
-    gap: 3px 10px;
-    align-items: center;
-  }
-  .wire-item {
-    display: flex;
-    align-items: baseline;
-    gap: 5px;
-    font-size: 10.6px;
-    line-height: 1.15;
-    color: #1A283A;
-    font-weight: 600;
-    overflow: hidden;
-  }
-  .w-cat {
-    flex-shrink: 0;
-    background: #132238;
-    color: #F6EFE2;
-    font-size: 8.8px;
-    font-weight: 900;
-    padding: 1px 4px;
-    letter-spacing: 0.4px;
-    border-radius: 1px;
-  }
-  .w-txt {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+  .footer-strip strong {
+    color: #C93B2B;
   }
 </style>
 </head>
@@ -286,15 +245,10 @@ export function buildFrontPageHtml(data, artMap) {
       ${panelsHtml}
     </section>
 
-    <section class="wire-wrap">
-      <header class="wire-bar">
-        <span>ALSO ON FRIDAY, 27 NOVEMBER 2026 · 12 MORE GLOBAL DISPATCHES</span>
-        <span>AMERICAS · EUROPE · MIDDLE EAST · AFRICA · ASIA-PACIFIC · CLIMATE</span>
-      </header>
-      <div class="wire-grid">
-        ${wireHtml}
-      </div>
-    </section>
+    <footer class="footer-strip">
+      <span><strong>FRIDAY, 27 NOVEMBER 2026</strong> · WORLD NEWS IN ONE ILLUSTRATED FRAME</span>
+      <span>MIDDLE EAST · EUROPE · UKRAINE · AMERICAS · AFRICA · ASIA · GLOBAL SCIENCE</span>
+    </footer>
   </main>
 </body>
 </html>`;
@@ -308,10 +262,10 @@ export function renderEdition(artPaths, outPngPath, scratchDir) {
     artMap[p.id] = artPaths[p.id] ? toDataUri(artPaths[p.id]) : vectorArt[p.id];
   }
   const html = buildFrontPageHtml(data, artMap);
-  const htmlPath = path.join(scratchDir, 'edition-v3-20261127.html');
+  const htmlPath = path.join(scratchDir, 'edition-v4-20261127.html');
   fs.writeFileSync(htmlPath, html, 'utf8');
 
-  const rawPng = path.join(scratchDir, 'edition-v3-raw.png');
+  const rawPng = path.join(scratchDir, 'edition-v4-raw.png');
   const res = spawnSync(
     CHROME,
     [
@@ -330,9 +284,9 @@ export function renderEdition(artPaths, outPngPath, scratchDir) {
     throw new Error(`Chrome render failed: ${res.stderr}`);
   }
   const rawSize = fs.statSync(rawPng).size;
-  console.log(`Rendered v3 raw 1024x1024 PNG: ${rawSize} bytes (${(rawSize / 1024).toFixed(1)} KiB)`);
+  console.log(`Rendered v4 raw 1024x1024 PNG: ${rawSize} bytes (${(rawSize / 1024).toFixed(1)} KiB)`);
 
-  const thumbPath = path.join(scratchDir, 'edition-v3-thumb-300.png');
+  const thumbPath = path.join(scratchDir, 'edition-v4-thumb-300.png');
   const thumbPs = `
 Add-Type -AssemblyName System.Drawing
 $src = [System.Drawing.Image]::FromFile('${rawPng.replaceAll("'", "''")}')
