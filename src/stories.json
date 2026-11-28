@@ -1,101 +1,130 @@
 {
   "dateDisplay": "FRIDAY, 27 NOVEMBER 2026",
-  "editionTitle": "THE WORLD IN ONE DAY · GLOBAL VISUAL LEDGER",
-  "metaRight": "7 REGIONS · 18 VERIFIED STORIES · 12 BEATS",
-  "heroVisuals": [
+  "editionTitle": "THE WORLD IN ONE DAY · GLOBAL ILLUSTRATED EDITION",
+  "metaBadge": "24 STORIES · 7 REGIONS",
+  "metaSub": "12 DRAWN SCENES · 12 WIRE DISPATCHES",
+  "panels": [
     {
       "id": "gulf",
-      "tag": "MIDDLE EAST · ENERGY",
+      "region": "MIDDLE EAST",
       "metric": "BRENT ~$96",
       "accent": "#C93B2B",
-      "caption": "U.S. disables Iran blockade runner; deadly Kuwait drone strike lifts oil",
+      "title": "Gulf Blockade & Kuwait Strike",
+      "summary": "U.S. disables ship breaching Iran blockade; drone hit kills 2 Italian techs as oil nears $96.",
       "objPos": "center 24%"
     },
     {
       "id": "europe",
-      "tag": "EUROPE & UKRAINE · SECURITY",
-      "metric": "SABOTAGE +16%",
+      "region": "EUROPE",
+      "metric": "+16% RISK",
       "accent": "#B84724",
-      "caption": "IISS warns of rising rail & grid plots; Kyiv seeks Black Sea truce",
-      "objPos": "center 48%"
+      "title": "Russian Sabotage Warning",
+      "summary": "IISS says sabotage plots on European rail & power grids rose 16%, risking mass casualties.",
+      "objPos": "center 46%"
     },
     {
       "id": "tech",
-      "tag": "AMERICAS · TECH & CYBER",
-      "metric": "SAN JOSE & USAF",
+      "region": "U.S. · TECH",
+      "metric": "SAN JOSE",
       "accent": "#1E5B70",
-      "caption": "OpenAI countersues Apple; hackers breach U.S. Air Force Cloud One",
+      "title": "OpenAI Countersues Apple",
+      "summary": "Filing alleges trade-secret theft & hardware supplier pressure over unreleased AI devices.",
       "objPos": "center 56%"
     },
     {
-      "id": "worldmap",
-      "tag": "GLOBAL HEATMAP · 7 REGIONS",
-      "metric": "18 KEY EVENTS",
-      "accent": "#237356",
-      "caption": "Live flashpoints across Gulf, Europe, Americas, Africa, Asia & Space",
+      "id": "ukraine",
+      "region": "UKRAINE",
+      "metric": "BLACK SEA",
+      "accent": "#2E6A8E",
+      "title": "Grain Truce & Kids Returned",
+      "summary": "Kyiv proposes Black Sea shipping ceasefire; 9 children returned via Belarus; grid alert issued.",
       "objPos": "center center"
-    }
-  ],
-  "sections": [
-    {
-      "id": "mideast",
-      "title": "MIDDLE EAST & ENERGY",
-      "accent": "#C93B2B",
-      "items": [
-        { "lead": "Gulf Blockade:", "text": "U.S. CENTCOM disables commercial ship trying to breach Iran port blockade." },
-        { "lead": "Kuwait Strike:", "text": "Drone hit kills 2 Italian technicians; Iran denies role as Brent crude nears $96." },
-        { "lead": "OPEC Pressure:", "text": "Reuters: U.S. urged Iraq & Venezuela to exit OPEC; backs Iraq anti-smuggling drive." }
-      ]
     },
     {
-      "id": "europe",
-      "title": "EUROPE & UKRAINE",
-      "accent": "#B84724",
-      "items": [
-        { "lead": "IISS Warning:", "text": "Russian sabotage on European rail & power grids rose 16%, risking mass casualties." },
-        { "lead": "Black Sea & Sea:", "text": "Kyiv proposes Black Sea grain truce; 9 children returned; Russian flotilla diverts off Libya." },
-        { "lead": "EU & Defense:", "text": "EU budget talks stall over defense & Ukraine loans; Russia commissions nuclear sub Perm." }
-      ]
+      "id": "cyber",
+      "region": "U.S. · CYBER",
+      "metric": "CLOUD ONE",
+      "accent": "#223D63",
+      "title": "U.S. Air Force Cloud Breach",
+      "summary": "Reuters: Hackers breach USAF flagship Cloud One platform, exposing logistics & staff risks.",
+      "objPos": "center center"
     },
     {
-      "id": "americas",
-      "title": "AMERICAS · TECH & CYBER",
-      "accent": "#1E5B70",
-      "items": [
-        { "lead": "OpenAI v. Apple:", "text": "San Jose countersuit alleges trade-secret theft & supplier freeze-out on AI devices." },
-        { "lead": "USAF Breach:", "text": "Hackers breach U.S. Air Force Cloud One platform, threatening tactical & staff data." },
-        { "lead": "Storm & Retail:", "text": "East Coast storm disrupts Thanksgiving travel; tech rebound lifts Wall Street into Black Friday." }
-      ]
+      "id": "sap",
+      "region": "GERMANY · AI",
+      "metric": "10,000+ CUTS",
+      "accent": "#B87A19",
+      "title": "SAP Weighs Major AI Overhaul",
+      "summary": "Europe's software giant considers cutting 10,000+ jobs (~9%) in sweeping AI restructuring.",
+      "objPos": "center center"
     },
     {
-      "id": "asia",
-      "title": "ASIA-PACIFIC & TRADE",
+      "id": "health",
+      "region": "GLOBAL HEALTH",
+      "metric": "-91% WHO",
+      "accent": "#237356",
+      "title": "Measles Deaths Hit Record Low",
+      "summary": "WHO reports 91% drop since 2000, saving 60M+ lives, but warns vaccine gaps risk outbreaks.",
+      "objPos": "center center"
+    },
+    {
+      "id": "tokyo",
+      "region": "ASIA · JAPAN",
+      "metric": "TOKYO TALKS",
       "accent": "#5A3D7A",
-      "items": [
-        { "lead": "Tokyo Summit:", "text": "Japan FM Motegi hosts global envoys in Tokyo on Gaza early recovery & rebuilding." },
-        { "lead": "Tariff Clash:", "text": "China warns of countermeasures as India & trade partners push back on 25% U.S. tariffs." },
-        { "lead": "Pacific & COP31:", "text": "Kamchatka's Shivelyuch volcano sends ash plumes; COP31 review flags Turkey-Australia impasse." }
-      ]
+      "title": "Tokyo Gaza Recovery Summit",
+      "summary": "Japan FM Motegi hosts global envoys in Tokyo to advance Gaza early recovery & rebuilding.",
+      "objPos": "center center"
     },
     {
       "id": "africa",
-      "title": "AFRICA · LATIN AMERICA · AID",
-      "accent": "#237356",
-      "items": [
-        { "lead": "Hunger Alert:", "text": "UN FAO & WFP put Sudan, Yemen, South Sudan, Somalia & N. Nigeria at top 2027 risk." },
-        { "lead": "Child Marriage:", "text": "World marks first UN International Day for Elimination of Child Marriage (Nov 27)." },
-        { "lead": "South Trade:", "text": "AU Agenda 2063 & EU-Mercosur talks push local processing; Ecuador turtles find cooler nests." }
-      ]
+      "region": "AFRICA · UN",
+      "metric": "5 HOTSPOTS",
+      "accent": "#A63C2B",
+      "title": "UN Hunger Hotspots Alert",
+      "summary": "FAO & WFP place Sudan, Yemen, South Sudan, Somalia & N. Nigeria at highest 2027 famine alert.",
+      "objPos": "center center"
     },
     {
-      "id": "global",
-      "title": "ECONOMY · SCIENCE · HEALTH",
-      "accent": "#B87A19",
-      "items": [
-        { "lead": "SAP AI Cuts:", "text": "Germany's SAP weighs cutting 10,000+ jobs (~9%) in AI overhaul; Black Friday worker strikes." },
-        { "lead": "WHO Measles:", "text": "Global deaths hit record low (-91% since 2000), but vaccine gaps warn of resurgence." },
-        { "lead": "Space & Nature:", "text": "SpaceX Starmind space-AI satellites spark astronomer outcry; Nature hails PVC-to-oil recycling." }
-      ]
+      "id": "trade",
+      "region": "ASIA · TRADE",
+      "metric": "25% TARIFFS",
+      "accent": "#8F4A1E",
+      "title": "Global Pushback on U.S. Tariffs",
+      "summary": "China warns of countermeasures as India & trade partners reject new 25% U.S. tariff claims.",
+      "objPos": "center center"
+    },
+    {
+      "id": "space",
+      "region": "SPACE · AI",
+      "metric": "STARMIND",
+      "accent": "#2D5B78",
+      "title": "Space-AI Satellites Backlash",
+      "summary": "Regulators clear SpaceX Starmind orbital AI constellation; astronomers warn of sky disruption.",
+      "objPos": "center center"
+    },
+    {
+      "id": "science",
+      "region": "SCIENCE · ECO",
+      "metric": "NATURE",
+      "accent": "#2B7A5B",
+      "title": "PVC-to-Oil Plastic Breakthrough",
+      "summary": "Virginia Tech turns hard-to-recycle PVC into engine lubricant in hours; Ecuador turtles adapt.",
+      "objPos": "center center"
     }
+  ],
+  "wire": [
+    { "cat": "OIL/LATAM", "text": "Reuters: U.S. urged Iraq & Venezuela to leave OPEC; backs Iraq anti-smuggling drive." },
+    { "cat": "MED/NAVY", "text": "Russian military flotilla bound for Libya diverts after Ukrainian sea-drone corvette strike." },
+    { "cat": "EU/DEFENSE", "text": "EU budget talks stall over defense & Ukraine loans; Russia commissions nuclear sub Perm." },
+    { "cat": "U.S. STORM", "text": "Major East Coast storm disrupts Thanksgiving flights & power; West Coast hit by King Tides." },
+    { "cat": "MARKETS", "text": "AI tech rebound lifts U.S. & European stocks into Black Friday amid global retail worker strikes." },
+    { "cat": "UN RIGHTS", "text": "World marks first UN International Day for Elimination of Child Marriage on 27 Nov." },
+    { "cat": "AFRICA/EU", "text": "AU Agenda 2063 & EU-Mercosur talks press local manufacturing over raw-commodity exports." },
+    { "cat": "CLIMATE", "text": "COP31 Antalya post-mortem cites Turkey-Australia co-presidency impasse on fossil-fuel text." },
+    { "cat": "VOLCANO", "text": "Kamchatka's Shivelyuch volcano emits persistent ash plumes across Russia's Far East." },
+    { "cat": "ISRAEL", "text": "Opposition leader Gadi Eisenkot advances post-election coalition talks in Israel." },
+    { "cat": "ECB/AI", "text": "European Central Bank survey flags public tension between AI productivity & energy costs." },
+    { "cat": "U.S. POLICY", "text": "Planning panel sets Dec 31 meeting to fast-track federal projects before new Congress." }
   ]
 }

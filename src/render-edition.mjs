@@ -1,8 +1,8 @@
 /**
- * World News Visual Edition v2 renderer (1024x1024).
- * Combines 4 unified editorial visuals (Persian Gulf blockade, European security,
- * Silicon Valley & Cyber standoff, and a 7-region Global News Heatmap) with a crisp
- * 6-region / 18-story newspaper-grade World Ledger legible even at 300px width.
+ * World News Visual Edition v3 renderer (1024x1024).
+ * Master 12-scene illustrated editorial broadsheet + 12-story global briefing wire
+ * covering 24 verified events from Friday, 27 November 2026 across all 7 global regions
+ * with zero story duplication and high legibility even at 300px thumbnail width.
  */
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -30,47 +30,31 @@ function escapeHtml(str) {
 }
 
 export function buildFrontPageHtml(data, artMap) {
-  const visualsHtml = data.heroVisuals
+  const panelsHtml = data.panels
     .map(
-      (v) => `
-      <figure class="visual-card" style="--accent: ${v.accent}">
-        <div class="visual-media">
-          <img src="${artMap[v.id]}" alt="${escapeHtml(v.tag)}" style="object-position: ${v.objPos}" />
-          <span class="v-tag">${escapeHtml(v.tag)}</span>
-          <span class="v-metric">${escapeHtml(v.metric)}</span>
+      (p) => `
+      <article class="panel" style="--accent: ${p.accent}">
+        <div class="art">
+          <img src="${artMap[p.id]}" alt="${escapeHtml(p.title)}" style="object-position: ${p.objPos}" />
+          <span class="p-region">${escapeHtml(p.region)}</span>
+          <span class="p-metric">${escapeHtml(p.metric)}</span>
         </div>
-        <figcaption class="v-cap">${escapeHtml(v.caption)}</figcaption>
-      </figure>`,
+        <div class="p-body">
+          <h2>${escapeHtml(p.title)}</h2>
+          <p>${escapeHtml(p.summary)}</p>
+        </div>
+      </article>`,
     )
     .join('\n');
 
-  const sectionsHtml = data.sections
-    .map((sec) => {
-      const itemsHtml = sec.items
-        .map(
-          (item) =>
-            `<li><strong>${escapeHtml(item.lead)}</strong> ${escapeHtml(item.text)}</li>`,
-        )
-        .join('\n');
-      const regionCodeMap = {
-        mideast: 'MENA',
-        europe: 'EUR · UKR',
-        americas: 'US · CYBER',
-        asia: 'APAC',
-        africa: 'AFR · LATAM',
-        global: 'WORLD',
-      };
-      return `
-      <section class="ledger-box" style="--accent: ${sec.accent}">
-        <header class="ledger-head">
-          <span>${escapeHtml(sec.title)}</span>
-          <span class="head-code">${regionCodeMap[sec.id] || ''}</span>
-        </header>
-        <ul class="ledger-list">
-          ${itemsHtml}
-        </ul>
-      </section>`;
-    })
+  const wireHtml = data.wire
+    .map(
+      (w) => `
+      <div class="wire-item">
+        <span class="w-cat">${escapeHtml(w.cat)}</span>
+        <span class="w-txt">${escapeHtml(w.text)}</span>
+      </div>`,
+    )
     .join('\n');
 
   return `<!DOCTYPE html>
@@ -91,204 +75,197 @@ export function buildFrontPageHtml(data, artMap) {
   .page {
     width: 1024px;
     height: 1024px;
-    padding: 13px 15px 11px;
+    padding: 11px 13px 9px;
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 8px;
     background: linear-gradient(180deg, #FBF6EC 0%, #EFE4D1 100%);
     border: 4px solid #132238;
   }
   .masthead {
     background: #132238;
     color: #FFFFFF;
-    padding: 9px 16px 8px;
-    border-bottom: 5px solid #C93B2B;
+    padding: 7px 14px 7px;
+    border-bottom: 4px solid #C93B2B;
     display: flex;
     align-items: center;
     justify-content: space-between;
   }
-  .m-left {
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-  }
+  .m-left { display: flex; flex-direction: column; gap: 1px; }
   .kicker {
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 800;
-    letter-spacing: 2.3px;
+    letter-spacing: 1.8px;
     color: #F0B64D;
     text-transform: uppercase;
   }
   .date-main {
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 37px;
+    font-size: 36px;
     font-weight: 900;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.4px;
     line-height: 1.02;
     color: #FFFFFF;
+    white-space: nowrap;
   }
   .m-right {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 4px;
+    gap: 3px;
+    flex-shrink: 0;
   }
-  .badge-global {
+  .m-badge {
     background: #C93B2B;
     color: #FFFFFF;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 900;
-    letter-spacing: 1.6px;
+    letter-spacing: 1.4px;
     padding: 4px 10px;
     border-radius: 2px;
-  }
-  .m-meta {
-    font-size: 11.5px;
-    font-weight: 700;
-    letter-spacing: 0.8px;
-    color: #E2D3B8;
-  }
-
-  /* TOP HALF: 2x2 unified editorial art gallery */
-  .gallery {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr 1fr;
-    gap: 9px 11px;
-    height: 418px;
-  }
-  .visual-card {
-    background: #132238;
-    border: 2px solid #132238;
-    box-shadow: 2px 2px 0 #132238;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-  }
-  .visual-media {
-    position: relative;
-    flex: 1;
-    overflow: hidden;
-    border-bottom: 3px solid var(--accent);
-    background: #132238;
-  }
-  .visual-media img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  .v-tag {
-    position: absolute;
-    left: 7px;
-    top: 7px;
-    background: rgba(19, 34, 56, 0.94);
-    color: #F8F2E7;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.9px;
-    padding: 3px 8px;
-    border-left: 4px solid var(--accent);
-  }
-  .v-metric {
-    position: absolute;
-    right: 7px;
-    bottom: 7px;
-    background: var(--accent);
-    color: #FFFFFF;
-    font-size: 13px;
-    font-weight: 900;
-    letter-spacing: 0.4px;
-    padding: 3px 9px;
-    box-shadow: 2px 2px 0 rgba(19, 34, 56, 0.9);
-  }
-  .v-cap {
-    background: #FFFDF8;
-    color: #132238;
-    font-size: 13px;
-    font-weight: 800;
-    line-height: 1.18;
-    padding: 5px 9px;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  }
+  .m-sub {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    color: #E2D3B8;
+    white-space: nowrap;
   }
 
-  /* BOTTOM HALF: 3x2 crisp 18-story world dispatch ledger */
-  .ledger-grid {
-    flex: 1;
+  /* 3x4 = 12 illustrated story cards */
+  .grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(2, 1fr);
-    gap: 9px 10px;
-    min-height: 0;
+    grid-template-rows: repeat(4, 1fr);
+    gap: 8px 9px;
+    height: 752px;
   }
-  .ledger-box {
-    background: #FCF8F0;
+  .panel {
+    background: #FFFDF8;
     border: 2px solid #132238;
     box-shadow: 2px 2px 0 rgba(19, 34, 56, 0.85);
     display: flex;
     flex-direction: column;
     overflow: hidden;
   }
-  .ledger-head {
+  .art {
+    position: relative;
+    height: 108px;
+    overflow: hidden;
+    border-bottom: 3px solid var(--accent);
+    background: #132238;
+  }
+  .art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .p-region {
+    position: absolute;
+    left: 5px;
+    top: 5px;
+    background: rgba(19, 34, 56, 0.94);
+    color: #F8F2E7;
+    font-size: 9.8px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    padding: 2px 6px;
+    border-left: 3px solid var(--accent);
+    text-transform: uppercase;
+  }
+  .p-metric {
+    position: absolute;
+    right: 5px;
+    bottom: 5px;
     background: var(--accent);
     color: #FFFFFF;
-    font-size: 12.5px;
+    font-size: 10.5px;
     font-weight: 900;
-    letter-spacing: 0.9px;
-    padding: 5px 9px;
-    text-transform: uppercase;
-    border-bottom: 2px solid #132238;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    letter-spacing: 0.3px;
+    padding: 2px 6px;
+    box-shadow: 1.5px 1.5px 0 rgba(19, 34, 56, 0.9);
   }
-  .head-code {
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 0.8px;
-    opacity: 0.88;
-    background: rgba(19, 34, 56, 0.34);
-    padding: 1px 5px;
-    border-radius: 2px;
-  }
-  .ledger-list {
-    list-style: none;
-    padding: 6px 9px 7px;
+  .p-body {
+    padding: 5px 8px 5px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 5px;
+    justify-content: center;
+    gap: 2px;
     flex: 1;
   }
-  .ledger-list li {
-    font-size: 12.9px;
-    line-height: 1.22;
-    color: #1A283A;
-    font-weight: 600;
-    padding-left: 8px;
-    border-left: 3px solid var(--accent);
-  }
-  .ledger-list li strong {
-    color: #091424;
+  .p-body h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15.2px;
     font-weight: 900;
+    line-height: 1.08;
+    color: #0D1B2E;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .p-body p {
+    font-size: 11.4px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #243347;
   }
 
-  .footer-strip {
+  /* Bottom Global Wire: 12 additional verified stories across 3 crisp columns */
+  .wire-wrap {
+    flex: 1;
+    background: #FCF7EC;
+    border: 2px solid #132238;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .wire-bar {
+    background: #132238;
+    color: #F0B64D;
+    font-size: 10.5px;
+    font-weight: 900;
+    letter-spacing: 1.4px;
+    padding: 3px 10px;
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    border-top: 2px solid #132238;
-    padding-top: 4px;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.9px;
-    color: #2E3D52;
     text-transform: uppercase;
   }
-  .footer-strip strong {
-    color: #C93B2B;
+  .wire-grid {
+    flex: 1;
+    padding: 5px 8px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: 3px 10px;
+    align-items: center;
+  }
+  .wire-item {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    font-size: 10.6px;
+    line-height: 1.15;
+    color: #1A283A;
+    font-weight: 600;
+    overflow: hidden;
+  }
+  .w-cat {
+    flex-shrink: 0;
+    background: #132238;
+    color: #F6EFE2;
+    font-size: 8.8px;
+    font-weight: 900;
+    padding: 1px 4px;
+    letter-spacing: 0.4px;
+    border-radius: 1px;
+  }
+  .w-txt {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 </style>
 </head>
@@ -300,23 +277,24 @@ export function buildFrontPageHtml(data, artMap) {
         <h1 class="date-main">${escapeHtml(data.dateDisplay)}</h1>
       </div>
       <div class="m-right">
-        <span class="badge-global">WORLD NEWS EDITION</span>
-        <span class="m-meta">${escapeHtml(data.metaRight)}</span>
+        <span class="m-badge">${escapeHtml(data.metaBadge)}</span>
+        <span class="m-sub">${escapeHtml(data.metaSub)}</span>
       </div>
     </header>
 
-    <section class="gallery">
-      ${visualsHtml}
+    <section class="grid">
+      ${panelsHtml}
     </section>
 
-    <section class="ledger-grid">
-      ${sectionsHtml}
+    <section class="wire-wrap">
+      <header class="wire-bar">
+        <span>ALSO ON FRIDAY, 27 NOVEMBER 2026 · 12 MORE GLOBAL DISPATCHES</span>
+        <span>AMERICAS · EUROPE · MIDDLE EAST · AFRICA · ASIA-PACIFIC · CLIMATE</span>
+      </header>
+      <div class="wire-grid">
+        ${wireHtml}
+      </div>
     </section>
-
-    <footer class="footer-strip">
-      <span><strong>FRIDAY, 27 NOVEMBER 2026</strong> · FACT-CHECKED GLOBAL DIGEST</span>
-      <span>CONFLICT · ENERGY · SECURITY · CYBER · TECH · TRADE · CLIMATE · HEALTH · DIPLOMACY</span>
-    </footer>
   </main>
 </body>
 </html>`;
@@ -326,14 +304,14 @@ export function renderEdition(artPaths, outPngPath, scratchDir) {
   const data = JSON.parse(fs.readFileSync(path.join(HERE, 'stories.json'), 'utf8'));
   const vectorArt = getVectorArtDataUris();
   const artMap = {};
-  for (const v of data.heroVisuals) {
-    artMap[v.id] = artPaths[v.id] ? toDataUri(artPaths[v.id]) : vectorArt[v.id];
+  for (const p of data.panels) {
+    artMap[p.id] = artPaths[p.id] ? toDataUri(artPaths[p.id]) : vectorArt[p.id];
   }
   const html = buildFrontPageHtml(data, artMap);
-  const htmlPath = path.join(scratchDir, 'edition-v2-20261127.html');
+  const htmlPath = path.join(scratchDir, 'edition-v3-20261127.html');
   fs.writeFileSync(htmlPath, html, 'utf8');
 
-  const rawPng = path.join(scratchDir, 'edition-v2-raw.png');
+  const rawPng = path.join(scratchDir, 'edition-v3-raw.png');
   const res = spawnSync(
     CHROME,
     [
@@ -352,10 +330,9 @@ export function renderEdition(artPaths, outPngPath, scratchDir) {
     throw new Error(`Chrome render failed: ${res.stderr}`);
   }
   const rawSize = fs.statSync(rawPng).size;
-  console.log(`Rendered v2 raw 1024x1024 PNG: ${rawSize} bytes (${(rawSize / 1024).toFixed(1)} KiB)`);
+  console.log(`Rendered v3 raw 1024x1024 PNG: ${rawSize} bytes (${(rawSize / 1024).toFixed(1)} KiB)`);
 
-  // Emit 300x300 thumbnail preview for legibility audit
-  const thumbPath = path.join(scratchDir, 'edition-v2-thumb-300.png');
+  const thumbPath = path.join(scratchDir, 'edition-v3-thumb-300.png');
   const thumbPs = `
 Add-Type -AssemblyName System.Drawing
 $src = [System.Drawing.Image]::FromFile('${rawPng.replaceAll("'", "''")}')
