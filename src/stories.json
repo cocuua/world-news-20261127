@@ -1,0 +1,61 @@
+{
+  "dateDisplay": "FRIDAY, 27 NOVEMBER 2026",
+  "editionTitle": "THE WORLD IN ONE FRAME",
+  "subtitle": "SIX GLOBAL HEADLINES · MIDDLE EAST · EUROPE · AMERICAS · ASIA · GLOBAL HEALTH",
+  "stories": [
+    {
+      "id": "gulf",
+      "region": "MIDDLE EAST · ENERGY",
+      "badge": "BRENT ~$96",
+      "accent": "#C93B2B",
+      "headline": "GULF BLOCKADE & OIL SURGE",
+      "summary": "U.S. disables ship breaching Iran blockade; fatal Kuwait drone strike lifts oil near $96.",
+      "featured": true
+    },
+    {
+      "id": "europe",
+      "region": "EUROPE · SECURITY",
+      "badge": "+16% RISK",
+      "accent": "#B84724",
+      "headline": "RUSSIAN SABOTAGE WARNING",
+      "summary": "IISS says sabotage plots on European rail & power grids rose 16%, risking mass casualties.",
+      "featured": false
+    },
+    {
+      "id": "tech",
+      "region": "UNITED STATES · TECH",
+      "badge": "SAN JOSE COURT",
+      "accent": "#1E5B70",
+      "headline": "OPENAI COUNTERSUES APPLE",
+      "summary": "Counterclaim alleges trade-secret theft and supplier pressure over AI hardware devices.",
+      "featured": false
+    },
+    {
+      "id": "sap",
+      "region": "GERMANY · AI ECONOMY",
+      "badge": "10,000+ ROLES",
+      "accent": "#B87A19",
+      "headline": "SAP WEIGHS MAJOR AI CUTS",
+      "summary": "Europe's software giant considers cutting 10,000+ jobs in sweeping AI-first overhaul.",
+      "featured": false
+    },
+    {
+      "id": "health",
+      "region": "GLOBAL · PUBLIC HEALTH",
+      "badge": "-91% DEATHS",
+      "accent": "#237356",
+      "headline": "MEASLES DEATHS HIT LOW",
+      "summary": "WHO reports 91% drop since 2000, but warns widening vaccine gaps threaten outbreaks.",
+      "featured": false
+    },
+    {
+      "id": "tokyo",
+      "region": "ASIA · DIPLOMACY",
+      "badge": "TOKYO SUMMIT",
+      "accent": "#5A3D7A",
+      "headline": "TOKYO GAZA RECOVERY TALKS",
+      "summary": "Japan FM Motegi hosts global envoys in Tokyo on Gaza early recovery & rebuilding.",
+      "featured": false
+    }
+  ]
+}
