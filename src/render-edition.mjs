@@ -1,8 +1,8 @@
 /**
- * World News Visual Edition renderer (1024x1024).
- * Reads src/stories.json and the 6 editorial illustrations, composes a crisp
- * Economist/Monocle-inspired front-page digest HTML, captures 1024x1024 via headless Chrome,
- * and encodes a clean <= 1 MiB image (PNG or high-quality JPEG stored as entry.png).
+ * World News Visual Edition v2 renderer (1024x1024).
+ * Combines 4 unified editorial visuals (Persian Gulf blockade, European security,
+ * Silicon Valley & Cyber standoff, and a 7-region Global News Heatmap) with a crisp
+ * 6-region / 18-story newspaper-grade World Ledger legible even at 300px width.
  */
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -30,24 +30,46 @@ function escapeHtml(str) {
 }
 
 export function buildFrontPageHtml(data, artMap) {
-  const cardsHtml = data.stories
-    .map((story, idx) => {
-      const artUri = artMap[story.id];
-      const featuredClass = story.featured ? 'card featured' : 'card';
-      const objPos = story.id === 'gulf' ? 'center 26%' : story.id === 'tech' ? 'center 60%' : 'center center';
+  const visualsHtml = data.heroVisuals
+    .map(
+      (v) => `
+      <figure class="visual-card" style="--accent: ${v.accent}">
+        <div class="visual-media">
+          <img src="${artMap[v.id]}" alt="${escapeHtml(v.tag)}" style="object-position: ${v.objPos}" />
+          <span class="v-tag">${escapeHtml(v.tag)}</span>
+          <span class="v-metric">${escapeHtml(v.metric)}</span>
+        </div>
+        <figcaption class="v-cap">${escapeHtml(v.caption)}</figcaption>
+      </figure>`,
+    )
+    .join('\n');
+
+  const sectionsHtml = data.sections
+    .map((sec) => {
+      const itemsHtml = sec.items
+        .map(
+          (item) =>
+            `<li><strong>${escapeHtml(item.lead)}</strong> ${escapeHtml(item.text)}</li>`,
+        )
+        .join('\n');
+      const regionCodeMap = {
+        mideast: 'MENA',
+        europe: 'EUR · UKR',
+        americas: 'US · CYBER',
+        asia: 'APAC',
+        africa: 'AFR · LATAM',
+        global: 'WORLD',
+      };
       return `
-        <article class="${featuredClass}" style="--accent: ${story.accent}">
-          <div class="art-frame">
-            <img src="${artUri}" alt="${escapeHtml(story.headline)}" style="object-position: ${objPos}" />
-            <span class="region-pill">${escapeHtml(story.region)}</span>
-            <span class="metric-pill">${escapeHtml(story.badge)}</span>
-            <span class="num-pill">0${idx + 1}</span>
-          </div>
-          <div class="copy">
-            <h2>${escapeHtml(story.headline)}</h2>
-            <p>${escapeHtml(story.summary)}</p>
-          </div>
-        </article>`;
+      <section class="ledger-box" style="--accent: ${sec.accent}">
+        <header class="ledger-head">
+          <span>${escapeHtml(sec.title)}</span>
+          <span class="head-code">${regionCodeMap[sec.id] || ''}</span>
+        </header>
+        <ul class="ledger-list">
+          ${itemsHtml}
+        </ul>
+      </section>`;
     })
     .join('\n');
 
@@ -69,176 +91,200 @@ export function buildFrontPageHtml(data, artMap) {
   .page {
     width: 1024px;
     height: 1024px;
-    padding: 16px 18px 14px;
+    padding: 13px 15px 11px;
     display: flex;
     flex-direction: column;
-    gap: 11px;
-    background:
-      radial-gradient(circle at 12% 8%, rgba(217, 147, 43, 0.08), transparent 42%),
-      linear-gradient(180deg, #F8F2E7 0%, #EFE5D3 100%);
+    gap: 9px;
+    background: linear-gradient(180deg, #FBF6EC 0%, #EFE4D1 100%);
     border: 4px solid #132238;
   }
   .masthead {
     background: #132238;
-    color: #F8F2E7;
-    padding: 11px 18px 10px;
+    color: #FFFFFF;
+    padding: 9px 16px 8px;
     border-bottom: 5px solid #C93B2B;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    position: relative;
   }
-  .masthead-left {
+  .m-left {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 1px;
   }
   .kicker {
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 800;
-    letter-spacing: 2.6px;
+    letter-spacing: 2.3px;
     color: #F0B64D;
     text-transform: uppercase;
   }
   .date-main {
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 38px;
+    font-size: 37px;
     font-weight: 900;
-    letter-spacing: 0.6px;
+    letter-spacing: 0.5px;
     line-height: 1.02;
     color: #FFFFFF;
   }
-  .masthead-right {
-    text-align: right;
+  .m-right {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
     gap: 4px;
   }
-  .edition-badge {
+  .badge-global {
     background: #C93B2B;
     color: #FFFFFF;
     font-size: 13px;
     font-weight: 900;
-    letter-spacing: 1.8px;
-    padding: 5px 11px;
+    letter-spacing: 1.6px;
+    padding: 4px 10px;
     border-radius: 2px;
-    text-transform: uppercase;
   }
-  .sub-meta {
-    font-size: 12px;
+  .m-meta {
+    font-size: 11.5px;
     font-weight: 700;
-    letter-spacing: 0.9px;
-    color: #D9C9AF;
+    letter-spacing: 0.8px;
+    color: #E2D3B8;
   }
-  .grid {
-    flex: 1;
+
+  /* TOP HALF: 2x2 unified editorial art gallery */
+  .gallery {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: repeat(3, 1fr);
-    gap: 11px 13px;
-    min-height: 0;
+    grid-template-rows: 1fr 1fr;
+    gap: 9px 11px;
+    height: 418px;
   }
-  .card {
-    background: #FCF8F0;
+  .visual-card {
+    background: #132238;
     border: 2px solid #132238;
-    box-shadow: 3px 3px 0 #132238;
+    box-shadow: 2px 2px 0 #132238;
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    position: relative;
   }
-  .card.featured {
-    border-color: #C93B2B;
-    box-shadow: 3px 3px 0 #C93B2B;
-    background: #FFFDF8;
-  }
-  .art-frame {
+  .visual-media {
     position: relative;
-    width: 100%;
-    height: 170px;
+    flex: 1;
     overflow: hidden;
     border-bottom: 3px solid var(--accent);
     background: #132238;
   }
-  .art-frame img {
+  .visual-media img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
   }
-  .region-pill {
+  .v-tag {
     position: absolute;
-    left: 8px;
-    top: 8px;
+    left: 7px;
+    top: 7px;
     background: rgba(19, 34, 56, 0.94);
     color: #F8F2E7;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 800;
-    letter-spacing: 1px;
+    letter-spacing: 0.9px;
     padding: 3px 8px;
     border-left: 4px solid var(--accent);
-    text-transform: uppercase;
   }
-  .metric-pill {
+  .v-metric {
     position: absolute;
-    right: 8px;
-    bottom: 8px;
+    right: 7px;
+    bottom: 7px;
     background: var(--accent);
     color: #FFFFFF;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 900;
-    letter-spacing: 0.5px;
-    padding: 3px 10px;
+    letter-spacing: 0.4px;
+    padding: 3px 9px;
     box-shadow: 2px 2px 0 rgba(19, 34, 56, 0.9);
   }
-  .num-pill {
-    position: absolute;
-    right: 8px;
-    top: 8px;
-    background: rgba(248, 242, 231, 0.94);
+  .v-cap {
+    background: #FFFDF8;
     color: #132238;
-    font-family: Georgia, serif;
-    font-size: 12px;
-    font-weight: 900;
-    padding: 2px 6px;
-    border: 1.5px solid #132238;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.18;
+    padding: 5px 9px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
-  .copy {
-    padding: 7px 12px 8px;
+
+  /* BOTTOM HALF: 3x2 crisp 18-story world dispatch ledger */
+  .ledger-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 9px 10px;
+    min-height: 0;
+  }
+  .ledger-box {
+    background: #FCF8F0;
+    border: 2px solid #132238;
+    box-shadow: 2px 2px 0 rgba(19, 34, 56, 0.85);
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    gap: 4px;
+    overflow: hidden;
+  }
+  .ledger-head {
+    background: var(--accent);
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 900;
+    letter-spacing: 0.9px;
+    padding: 5px 9px;
+    text-transform: uppercase;
+    border-bottom: 2px solid #132238;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .head-code {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    opacity: 0.88;
+    background: rgba(19, 34, 56, 0.34);
+    padding: 1px 5px;
+    border-radius: 2px;
+  }
+  .ledger-list {
+    list-style: none;
+    padding: 6px 9px 7px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 5px;
     flex: 1;
   }
-  .copy h2 {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 23.5px;
-    font-weight: 900;
-    line-height: 1.06;
-    letter-spacing: -0.25px;
-    color: #132238;
-  }
-  .card.featured .copy h2 {
-    color: #A62317;
-  }
-  .copy p {
-    font-size: 15.2px;
-    font-weight: 600;
+  .ledger-list li {
+    font-size: 12.9px;
     line-height: 1.22;
-    color: #1D2B3D;
+    color: #1A283A;
+    font-weight: 600;
+    padding-left: 8px;
+    border-left: 3px solid var(--accent);
   }
+  .ledger-list li strong {
+    color: #091424;
+    font-weight: 900;
+  }
+
   .footer-strip {
     display: flex;
     justify-content: space-between;
     align-items: center;
     border-top: 2px solid #132238;
-    padding-top: 5px;
+    padding-top: 4px;
     font-size: 11px;
     font-weight: 800;
-    letter-spacing: 1px;
-    color: #364559;
+    letter-spacing: 0.9px;
+    color: #2E3D52;
     text-transform: uppercase;
   }
   .footer-strip strong {
@@ -249,21 +295,27 @@ export function buildFrontPageHtml(data, artMap) {
 <body>
   <main class="page">
     <header class="masthead">
-      <div class="masthead-left">
+      <div class="m-left">
         <span class="kicker">${escapeHtml(data.editionTitle)}</span>
         <h1 class="date-main">${escapeHtml(data.dateDisplay)}</h1>
       </div>
-      <div class="masthead-right">
-        <span class="edition-badge">GLOBAL WORLD NEWS</span>
-        <span class="sub-meta">MIDDLE EAST · EUROPE · US · ASIA · HEALTH</span>
+      <div class="m-right">
+        <span class="badge-global">WORLD NEWS EDITION</span>
+        <span class="m-meta">${escapeHtml(data.metaRight)}</span>
       </div>
     </header>
-    <section class="grid">
-      ${cardsHtml}
+
+    <section class="gallery">
+      ${visualsHtml}
     </section>
+
+    <section class="ledger-grid">
+      ${sectionsHtml}
+    </section>
+
     <footer class="footer-strip">
-      <span><strong>WORLD DIGEST</strong> · EVENTS REPORTED ON 27 NOVEMBER 2026</span>
-      <span>6 REGIONS · ENERGY · SECURITY · TECH · AI · HEALTH · DIPLOMACY</span>
+      <span><strong>FRIDAY, 27 NOVEMBER 2026</strong> · FACT-CHECKED GLOBAL DIGEST</span>
+      <span>CONFLICT · ENERGY · SECURITY · CYBER · TECH · TRADE · CLIMATE · HEALTH · DIPLOMACY</span>
     </footer>
   </main>
 </body>
@@ -274,14 +326,14 @@ export function renderEdition(artPaths, outPngPath, scratchDir) {
   const data = JSON.parse(fs.readFileSync(path.join(HERE, 'stories.json'), 'utf8'));
   const vectorArt = getVectorArtDataUris();
   const artMap = {};
-  for (const story of data.stories) {
-    artMap[story.id] = artPaths[story.id] ? toDataUri(artPaths[story.id]) : vectorArt[story.id];
+  for (const v of data.heroVisuals) {
+    artMap[v.id] = artPaths[v.id] ? toDataUri(artPaths[v.id]) : vectorArt[v.id];
   }
   const html = buildFrontPageHtml(data, artMap);
-  const htmlPath = path.join(scratchDir, 'edition-20261127.html');
+  const htmlPath = path.join(scratchDir, 'edition-v2-20261127.html');
   fs.writeFileSync(htmlPath, html, 'utf8');
 
-  const rawPng = path.join(scratchDir, 'edition-raw.png');
+  const rawPng = path.join(scratchDir, 'edition-v2-raw.png');
   const res = spawnSync(
     CHROME,
     [
@@ -300,10 +352,10 @@ export function renderEdition(artPaths, outPngPath, scratchDir) {
     throw new Error(`Chrome render failed: ${res.stderr}`);
   }
   const rawSize = fs.statSync(rawPng).size;
-  console.log(`Rendered raw 1024x1024 PNG: ${rawSize} bytes (${(rawSize / 1024).toFixed(1)} KiB)`);
+  console.log(`Rendered v2 raw 1024x1024 PNG: ${rawSize} bytes (${(rawSize / 1024).toFixed(1)} KiB)`);
 
-  // Also emit a 300x300 thumbnail preview in scratchDir for legibility audit
-  const thumbPath = path.join(scratchDir, 'edition-thumb-300.png');
+  // Emit 300x300 thumbnail preview for legibility audit
+  const thumbPath = path.join(scratchDir, 'edition-v2-thumb-300.png');
   const thumbPs = `
 Add-Type -AssemblyName System.Drawing
 $src = [System.Drawing.Image]::FromFile('${rawPng.replaceAll("'", "''")}')
@@ -321,7 +373,6 @@ $g.Dispose(); $bmp.Dispose(); $src.Dispose()
     return { format: 'png', bytes: rawSize };
   }
 
-  // 如果无损 PNG 超过 1 MiB，以高质量 JPEG (Q92) 编码保存为 entry.png（规则明确允许）
   const psScript = `
 Add-Type -AssemblyName System.Drawing
 $img = [System.Drawing.Image]::FromFile('${rawPng.replaceAll("'", "''")}')
